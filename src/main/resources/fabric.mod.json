@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "firework_indicator",
+  "version": "${version}",
+  "name": "Firework Indicator",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/firework_indicator/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "net.vaprant.firework_indicator.client.FireworkIndicatorDataGenerator"
+    ],
+    "client": [
+      "net.vaprant.firework_indicator.boost.BoostClientEntrypoint"
+    ],
+    "main": [
+      "net.vaprant.firework_indicator.FireworkIndicator"
+    ]
+  },
+  "mixins": [
+    "firework_indicator.mixins.json",
+    {
+      "config": "firework_indicator.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
