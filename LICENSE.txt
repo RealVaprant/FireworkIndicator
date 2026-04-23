@@ -1,2 +1,4 @@
-Copyright (c) 2026 
+This license applies only to the original assets created by Vaprant. It does not extend to any assets owned by Microsoft/Mojang, FabricMC, or other third-party contributors. Use of those elements is governed by their respective licenses.
+
+Copyright (c) 2026
 All rights reserved.

@@ -1,7 +1,7 @@
 package net.vaprant.firework_indicator.boost;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -12,7 +12,7 @@ public final class BoostHudRenderer {
     private static final int ICON_SIZE = 16;
     private static final int CROSSHAIR_SPACING = 8;
 
-    public void onRender(GuiGraphics guiGraphics) {
+    public void onRender(GuiGraphicsExtractor guiGraphicsExtractor) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.level == null) {
             return;
@@ -24,25 +24,25 @@ public final class BoostHudRenderer {
         }
 
         float progressRatio = BoostTracker.getProgressRatio(currentWorldTick);
-        renderIndicator(guiGraphics, progressRatio);
+        renderIndicator(guiGraphicsExtractor, progressRatio);
     }
 
-    private void renderIndicator(GuiGraphics guiGraphics, float progressRatio) {
-        int screenCenterX = guiGraphics.guiWidth() / 2;
-        int screenCenterY = guiGraphics.guiHeight() / 2;
+    private void renderIndicator(GuiGraphicsExtractor guiGraphicsExtractor, float progressRatio) {
+        int screenCenterX = guiGraphicsExtractor.guiWidth() / 2;
+        int screenCenterY = guiGraphicsExtractor.guiHeight() / 2;
 
         int renderX = screenCenterX + CROSSHAIR_SPACING;
         int renderY = screenCenterY - (ICON_SIZE / 2);
 
-        drawBackgroundIcon(guiGraphics, renderX, renderY);
-        drawProgressIcon(guiGraphics, renderX, renderY, progressRatio);
+        drawBackgroundIcon(guiGraphicsExtractor, renderX, renderY);
+        drawProgressIcon(guiGraphicsExtractor, renderX, renderY, progressRatio);
     }
 
-    private void drawBackgroundIcon(GuiGraphics guiGraphics, int x, int y) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_ICON_SPRITE, x, y, ICON_SIZE, ICON_SIZE);
+    private void drawBackgroundIcon(GuiGraphicsExtractor guiGraphicsExtractor, int x, int y) {
+        guiGraphicsExtractor.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_ICON_SPRITE, x, y, ICON_SIZE, ICON_SIZE);
     }
 
-    private void drawProgressIcon(GuiGraphics guiGraphics, int x, int y, float progressRatio) {
+    private void drawProgressIcon(GuiGraphicsExtractor guiGraphicsExtractor, int x, int y, float progressRatio) {
         int iconProgressHeight = Math.round(ICON_SIZE * progressRatio);
         
         if (iconProgressHeight <= 0) {
@@ -52,7 +52,7 @@ public final class BoostHudRenderer {
         int verticalOffset = ICON_SIZE - iconProgressHeight;
         int screenYWithOffset = y + verticalOffset;
 
-        guiGraphics.blitSprite(
+        guiGraphicsExtractor.blitSprite(
             RenderPipelines.GUI_TEXTURED, 
             PROGRESS_ICON_SPRITE, 
             ICON_SIZE, ICON_SIZE,
